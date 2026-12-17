@@ -1,0 +1,126 @@
+*{
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,body{
+    height: 100%;
+    width: 100%;
+
+}
+
+html{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+:root{
+    --bg-color:black;
+    --bg-button-colour:rgb(64, 64, 64);
+    --primary-text-color:rgb(241, 241, 241);
+
+    --nav-padding: 15px 30px;
+    --section-padding: 15px 30px;
+
+    --padding-s:5px;
+    --padding-m: 10px;
+    --padding-l:15px;
+    --padding-xl:20px;
+    --padding-xxl:40px;
+    --delete-color:rgb(255, 88, 88);
+
+    --border-radius-l: 10px ;
+
+}
+
+body{
+    background-color: var(--bg-color);
+    color: var(--primary-text-color);
+}
+
+main{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+nav{
+    padding:var(--nav-padding) ;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+nav button{
+    background-color: var(--bg-button-colour);
+    outline: none;
+    border: none;
+    color:var(--primary-text-color);
+    padding: var(--padding-l);
+    cursor: pointer;
+    border-radius: var(--border-radius-l);
+}
+
+
+section{
+    padding: var(--section-padding);
+    display: flex;
+    flex-grow: 1;
+    justify-content: space-between;
+    background-color: rgb(23, 23, 23);
+    gap: 50px;
+
+}
+
+section .task-column{
+    background-color: rgb(36, 36, 36);
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-xl);
+    border-radius: var(--border-radius-l);
+    padding: var(--padding-m);
+    transition:all 0.7s cubic-bezier(0.19, 1, 0.22, 1) ;
+
+}
+
+section .task-column.hover-over{
+    border: 2px dashed var(--primary-text-color);
+    scale: 1.06;
+}
+
+
+
+section .task-column .heading{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--padding-xl);
+}
+
+
+section .task-column .task{
+    background-color: var(--bg-button-colour);
+    padding: var(--padding-m);
+    border-radius: var(--border-radius-l);
+    display: flex;
+    flex-direction: column;
+    gap: var(--padding-s);
+    cursor: grab;
+
+}
+
+section .task-column .task button{
+    align-self: flex-end;
+    cursor: pointer;
+    padding: var(--padding-m);
+    border: none;
+    outline: none;
+    background-color: var(--delete-color);
+    color: var(--primary-text-color);
+    border-radius: var(--border-radius-l);
+
+}
+
+
