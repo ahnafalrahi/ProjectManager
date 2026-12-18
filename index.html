@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<hmtl lang = "en">
+<html lang = "en">
 <head>
     <meta charset = "UTF-8">
     <meta name = "viewport"content="width=device-width,initial-scale=1.0">
@@ -11,15 +11,19 @@
     <main>
         <nav>
             <div class="kanban">Kanban</div>
-            <div class ="right"><button>Add new task</button></div>
+            <div class ="right"><button id="toggle-modal">Add new task</button></div>
         </nav>
-        <section class+"board">
-            <div id=to-do" class="task-column">
+        
+        <section class="board">
+            <div id="todo" class="task-column">
                 <div class="heading">
                     <div class="left">Todo</div>
                     <div class="right">Count</div>
                 </div>
-                <div draggable="true" class="task">
+                <div 
+                draggable="true"
+                class="task">
+                
                     <h2>Task-1</h2>
                     <p>Description for task 01</p>
                     <button>Delete</button>
@@ -37,11 +41,21 @@
         </section>
     </main>
 
+    <div class="modal  addnewtask">
+        <div class="bg"></div>
+        <div class="center">
+        <input id="taskTittleInput" type="text" placeholder="Task tittle">
+        <textarea id="taskDescriptionInput" placeholder="Task Description"></textarea>
+        <button id="add-new-task" class="add-task-button">Add Task</button>
+        </div>
+  
+    </div>
+
     <script src="script.js"></script>
 </body>
 
 
 
 
-</hmtl>
+</html>
 

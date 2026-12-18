@@ -123,4 +123,66 @@ section .task-column .task button{
 
 }
 
+.modal{
+    position: fixed;
+    height: 100vh;
+    width:100vw;
+    top: 0;
+    left: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active{
+    display: flex;
+}
+
+.modal .center{
+    background-color: var(--bg-color);
+    padding: var(--padding-xxl);
+    border-radius: var(--border-radius-l);
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 30px;
+    z-index: 10;
+}
+
+.modal .bg{
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-color: #1d1d1dc7;
+    backdrop-filter: blur(10px);
+}
+
+.modal .center input, .modal .center textarea, .modal .center select{
+    background-color: var(--bg-button-colour);
+    border: none;
+    outline: none;
+    color: var(--primary-text-color);
+    padding: var(--padding-xl);
+    border-radius: var(--border-radius-l);
+}
+
+.modal .center button{
+    background-color: var(--bg-button-colour);
+    border: none;
+    outline: none;
+    color: var(--primary-text-color);
+    padding: var(--padding-xl);
+    border-radius: var(--border-radius-l);
+    cursor: pointer;
+    width: fit-content;
+    align-self: center;
+}
+
+
+
+
+
+
+
+
 
