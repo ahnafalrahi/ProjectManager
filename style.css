@@ -7,15 +7,17 @@
 html,body{
     height: 100%;
     width: 100%;
+    font-family: "Consolas", monospace;
 
 }
 
 html{
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: larger;
 }
 
 :root{
-    --bg-color:black;
+    --bg-color:rgba(13, 13, 13, 1);
     --bg-button-colour:rgb(64, 64, 64);
     --primary-text-color:rgb(241, 241, 241);
 
@@ -27,7 +29,7 @@ html{
     --padding-l:15px;
     --padding-xl:20px;
     --padding-xxl:40px;
-    --delete-color:rgb(255, 88, 88);
+    --delete-color: rgba(255, 83, 83, 1);
 
     --border-radius-l: 10px ;
 
@@ -69,13 +71,13 @@ section{
     display: flex;
     flex-grow: 1;
     justify-content: space-between;
-    background-color: rgb(23, 23, 23);
+    background-color:var(--bg-color);
     gap: 50px;
 
 }
 
 section .task-column{
-    background-color: rgb(36, 36, 36);
+    /* background-color: rgb(36, 36, 36); */
     flex-grow: 1;
     width: 100%;
     display: flex;
@@ -104,7 +106,7 @@ section .task-column .heading{
 
 
 section .task-column .task{
-    background-color: var(--bg-button-colour);
+    background-color: rgba(9, 9, 9, 0.82);
     padding: var(--padding-m);
     border-radius: var(--border-radius-l);
     display: flex;
@@ -123,7 +125,10 @@ section .task-column .task button{
     background-color: var(--delete-color);
     color: var(--primary-text-color);
     border-radius: var(--border-radius-l);
+}
 
+section .task-column .task button:hover{
+    background-color: rgba(251, 52, 52, 1);
 }
 
 .modal{
@@ -182,10 +187,43 @@ section .task-column .task button{
 }
 
 
+section .taskTodo{
+    background-color: rgba(28, 28, 28, 1);
+}
+
+section .taskDone{
+    background-color: rgba(150, 201, 96, 1);
+}
+
+section .taskInProgress{
+    background-color: rgba(96, 161, 217, 1);
+}
 
 
+#toggle-modal{
+    background-color: rgba(96, 161, 217, 1);
+    color: rgb(255, 255, 255);
+    font-family: "Consolas", monospace;
+}
 
+#toggle-modal:hover{
+    background-color: rgb(20, 145, 255);
+}
 
+/* .task p {
+    color: #aaa;
+}
 
+.task button {
+    background: red;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+}
 
+.task button:hover {
+    background: darkred;
+}
+ */
 

@@ -127,7 +127,7 @@ modalBg.addEventListener("click",()=>{
 
 addTaskButton.addEventListener("click",()=>{
     const taskTittle = document.querySelector("#taskTittleInput").value
-    const taskDesc = document.querySelector("#taskDescriptionInput").valu
+    const taskDesc = document.querySelector("#taskDescriptionInput").value
     addTask(taskTittle,taskDesc,todo)
     updateTaskCount();
     modal.classList.remove("active")
