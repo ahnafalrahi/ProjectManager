@@ -7,7 +7,7 @@ const task = document.querySelectorAll('.task');
 const columns = [todo, progress, done]
 let dragElment = null
 
-function addTask(title,desc,column){
+function addTask(title,desc,date,column){
     const div = document.createElement("div")
     div.classList.add("task")
     div.setAttribute("draggable", "true")
@@ -15,6 +15,7 @@ function addTask(title,desc,column){
        div.innerHTML = `
     <h2>${title}</h2>
     <p>${desc}</p>
+    <time datetime = "${date}">${date || "No date"}</time>
     <button>Delete</button>
     `
     column.appendChild(div)
@@ -42,7 +43,7 @@ if (localStorage.getItem("tasks")) {
     for(const col in data){
        const column = document.querySelector(`#${col}`);
        data[col].forEach(task => {
-        addTask(task.title, task.desc , column)
+        addTask(task.title, task.desc , task.date, column)
        })
     }
     updateTaskCount()
@@ -55,7 +56,8 @@ function updateTaskCount(){
         taskData[col.id] = Array.from(tasks).map(t => {
             return{
                 title: t.querySelector("h2").innerText,
-                desc: t.querySelector("p").innerText
+                desc: t.querySelector("p").innerText,
+                date: t.querySelector("time").dateTime
                 
         }
     })
@@ -125,14 +127,18 @@ modalBg.addEventListener("click",()=>{
     modal.classList.remove("active")
 })
 
+
 addTaskButton.addEventListener("click",()=>{
-    const taskTittle = document.querySelector("#taskTittleInput").value
-    const taskDesc = document.querySelector("#taskDescriptionInput").value
-    addTask(taskTittle,taskDesc,todo)
+    const taskTittle = document.querySelector("#taskTittleInput").value;
+    const taskDesc = document.querySelector("#taskDescriptionInput").value;
+    const taskDate = document.querySelector("#taskDateInput").value;
+
+    addTask(taskTittle,taskDesc,taskDate,todo)
     updateTaskCount();
     modal.classList.remove("active")
 
     document.querySelector("#taskTittleInput").value = "";
     document.querySelector("#taskDescriptionInput").value = "";
+    document.querySelector("#taskDateInput").value = "";
 
 })
